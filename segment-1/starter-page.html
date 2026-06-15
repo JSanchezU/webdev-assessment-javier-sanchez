@@ -1022,8 +1022,7 @@
     <div class="form-section">
       <h2 class="form-section-heading">Ready to Build Your First Page?</h2>
       <p class="form-section-sub">Enter your details and our team will show you how Website Studio can accelerate your marketing.</p>
-      <!-- Task C: embed a HubSpot form here using hbspt.forms.create() and add GTM tracking -->
-      <div id="hubspot-form-target">[ HubSpot form loads here ]</div>
+      <div id="hubspot-form-target"></div>
     </div>
   </div>
 </section>
@@ -1093,25 +1092,28 @@
     btn.classList.add('active');
   }
 
-  /*
-   * Task C — HubSpot form embed goes here.
-   * Replace YOUR_PORTAL_ID and YOUR_FORM_ID with real values.
-   *
-   * Example:
-   *
-   * <script src="//js.hsforms.net/forms/embed/v2.js"><\/script>
-   * <script>
-   *   hbspt.forms.create({
-   *     region: "na1",
-   *     portalId: "YOUR_PORTAL_ID",
-   *     formId: "YOUR_FORM_ID",
-   *     target: "#hubspot-form-target",
-   *     onFormSubmit: function($form) {
-   *       // GTM DataLayer push goes here
-   *     }
-   *   });
-   * <\/script>
-   */
+  // HubSpot form embed
+  var hsScript = document.createElement('script');
+  hsScript.charset = 'utf-8';
+  hsScript.type = 'text/javascript';
+  hsScript.src = '//js.hsforms.net/forms/embed/v2.js';
+  hsScript.onload = function () {
+    hbspt.forms.create({
+      region: 'na1',
+      portalId: 'YOUR_PORTAL_ID',
+      formId: 'YOUR_FORM_ID',
+      target: '#hubspot-form-target',
+      onFormReady: function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'hs_form_ready', formId: 'YOUR_FORM_ID' });
+      },
+      onFormSubmit: function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'hs_form_submit', formId: 'YOUR_FORM_ID' });
+      }
+    });
+  };
+  document.head.appendChild(hsScript);
 </script>
 </body>
 </html>
