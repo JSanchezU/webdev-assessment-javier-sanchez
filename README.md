@@ -9,8 +9,9 @@
 
 | | |
 |---|---|
-| **Screen recording** | `[ADD VIDEO LINK HERE]` |
-| **Performance Debugging report** | `https://drive.google.com/file/d/1tKNLbW4Xv_CjDTutZJR67pA7P93ew-N8/view?usp=sharing` |
+| **Live page** | https://javiers238.sg-host.com/ |
+| **Screen recording** | `https://drive.google.com/file/d/1tKNLbW4Xv_CjDTutZJR67pA7P93ew-N8/view?usp=sharing` |
+| **Performance Debugging report** | `https://drive.google.com/file/d/17scSb78cmxVOUIOGG7ADlljmeckxaTVf/view?usp=sharing` |
 
 ---
 
