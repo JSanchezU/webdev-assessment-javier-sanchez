@@ -9,9 +9,12 @@
 
 | | |
 |---|---|
-| **Live page** | https://javiers238.sg-host.com/ |
+| **Live page (starter-page.html)** | https://javiers238.sg-host.com/ |
 | **Screen recording** | `https://drive.google.com/file/d/1tKNLbW4Xv_CjDTutZJR67pA7P93ew-N8/view?usp=sharing` |
 | **Performance Debugging report** | `https://drive.google.com/file/d/17scSb78cmxVOUIOGG7ADlljmeckxaTVf/view?usp=sharing` |
+| **Live WordPress theme (bonus)** | https://searchatlastest.sanchezwebdev.com/ |
+| **WordPress theme repo (bonus)** | https://github.com/JSanchezU/webdev-assessment-theme-javier-sanchez |
+| **Bonus work walkthrough (Loom)** | https://www.loom.com/share/1c60fc68e6134e37bcd6d9abe67cd033 |
 
 ---
 
@@ -206,3 +209,40 @@ Install and configure **WP Rocket** ($59/yr). This single step resolves all thre
 | INP | 225 ms (NI) | < 200 ms | Defer/remove blocking 3rd-party scripts |
 | CLS | 0.01 (Good) | Maintain | No action needed |
 | **CWV Result** | **FAILED** | **PASS** | All three metrics within thresholds |
+
+---
+
+## Bonus — WordPress Theme (ACF Pro Blocks)
+
+Beyond the 60-minute assessment scope, I converted the `starter-page.html` design into a fully dynamic WordPress theme to demonstrate real production workflow.
+
+| | |
+|---|---|
+| **Live site** | https://searchatlastest.sanchezwebdev.com/ |
+| **Theme repo** | https://github.com/JSanchezU/webdev-assessment-theme-javier-sanchez |
+| **Walkthrough video** | https://www.loom.com/share/1c60fc68e6134e37bcd6d9abe67cd033 |
+
+### What was built
+
+Every section of the landing page is an independently editable **Gutenberg block** registered with ACF Pro. All field group definitions are stored as **ACF Local JSON** files in the theme for version control.
+
+| Section | Block name | Key ACF fields |
+|---|---|---|
+| Nav | `nav` | CTA label, CTA URL |
+| Hero | `hero` | Badge label, headline, subheading, primary CTA, secondary CTA |
+| Testimonial | `testimonial` | Quote text, highlight text, author name, author title, avatar image |
+| Stats | `stats` | Repeater — up to 4 stat cards (number + label) |
+| What Is | `what-is` | Heading, body (wysiwyg), CTA, product screenshot image |
+| Features | `features` | Section heading, repeater — icon class, title, description |
+| Getting Started | `getting-started` | Section heading, subheading, repeater — 3 step cards with CTA |
+| Comparison table | `comparison` | Section heading, subheading, row repeater per competitor |
+| FAQ | `faq` | Tab repeater, Q&A repeater with tab index |
+| Form section | `form-section` | Heading, subheading, HubSpot portal ID, form ID, region |
+| Footer | `footer` | Column repeater (title + link repeater), social links, copyright |
+
+### Technical decisions
+
+- **ACF Local JSON** — field groups auto-save to `/acf-json/` on every save, keeping field definitions version-controlled alongside template code
+- **No new CSS** — the verbatim `<style>` block from `starter-page.html` was carried over to `assets/css/theme.css` unchanged; all block templates use the same class names
+- **Blade-style partials** — each block template is isolated in `/blocks/block-{name}.php`; no logic in `functions.php` beyond block registration and asset enqueue
+- **HubSpot embed** — portal ID and form ID are pulled from ACF fields at render time, so the form can be changed from the WordPress editor without touching code
